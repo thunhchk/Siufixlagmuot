@@ -1,0 +1,57 @@
+-- ⚡ Script Siêu Nhẹ Cho Máy Yếu ⚡
+-- Đặt vào StarterPlayer > StarterPlayerScripts
+
+-- Chất lượng đồ họa thấp nhất
+settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+
+-- Bật streaming và giảm tối đa khoảng cách tải
+workspace.StreamingEnabled = true
+workspace.StreamingMinRadius = 16
+workspace.StreamingTargetRadius = 32
+
+-- Xóa hiệu ứng ngay lập tức
+local function removeEffects(obj)
+	if obj:IsA("ParticleEmitter") 
+	or obj:IsA("Trail") 
+	or obj:IsA("Smoke") 
+	or obj:IsA("Fire") 
+	or obj:IsA("Light") 
+	or obj:IsA("Explosion") then
+		obj:Destroy()
+	end
+end
+
+-- Xóa hiệu ứng đã có
+for _, obj in pairs(workspace:GetDescendants()) do
+	removeEffects(obj)
+end
+
+-- Xóa hiệu ứng mới xuất hiện
+workspace.DescendantAdded:Connect(removeEffects)
+
+-- Tắt bóng và sương mù
+game.Lighting.GlobalShadows = false
+game.Lighting.FogStart = 0
+game.Lighting.FogEnd = 9e9
+
+-- Xóa hiệu ứng ánh sáng
+for _, effect in pairs(game.Lighting:GetChildren()) do
+	if effect:IsA("BlurEffect") 
+	or effect:IsA("SunRaysEffect") 
+	or effect:IsA("BloomEffect") 
+	or effect:IsA("ColorCorrectionEffect") 
+	or effect:IsA("DepthOfFieldEffect") then
+		effect.Enabled = false
+	end
+end
+
+-- Tắt Terrain nước
+workspace.Terrain.WaterReflectance = 0
+workspace.Terrain.WaterTransparency = 1
+workspace.Terrain.WaterWaveSize = 0
+workspace.Terrain.WaterWaveSpeed = 0
+
+-- Giảm FPS lock (chạy mượt hơn cho máy yếu)
+setfpscap(60) -- nếu exploit hỗ trợ, còn Roblox bình thường sẽ bỏ qua
+
+print("✅ Đã bật chế độ SIÊU NHẸ - Tối ưu tối đa cho máy yếu!")
